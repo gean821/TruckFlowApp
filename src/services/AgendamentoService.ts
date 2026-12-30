@@ -4,6 +4,8 @@ import type AgendamentoAdminUpdateDto from "@/Dtos/agendamento/agendamentoAdminU
 import type AgendamentoAdminResponseDtoFilterDto from "@/Dtos/agendamento/agendamentoFilterDto";
 import type AgendamentoAdminResponse from "@/Dtos/agendamento/agendamentoAdminResponse.dto";
 import type { PaginatedResponse } from "@/entities/paginatedResponse";
+import type CheckInQrLerDto from "@/Dtos/agendamento/checkInQrLer.dto";
+import type CheckInQrLeituraResponse from "@/Dtos/agendamento/checkInQrLeituraResponse.dto";
 
 export const AgendamentoService = () => {
 
@@ -48,6 +50,13 @@ export const AgendamentoService = () => {
     await http.patch(`/AgendamentoAdmin/${id}/check-in`);
   };
 
+  const lerQrCheckIn = async (
+    payload: CheckInQrLerDto
+  ): Promise<CheckInQrLeituraResponse> => {
+    const { data } = await http.post("/AgendamentoAdmin/check-in/qr/ler", payload);
+    return data;
+  };
+
   const checkOut = async (id: string): Promise<void> => {
     await http.patch(`/AgendamentoAdmin/${id}/check-out`);
   };
@@ -67,6 +76,7 @@ export const AgendamentoService = () => {
     update,
     remove,
     checkIn,
+    lerQrCheckIn,
     checkOut,
     cancelar,
     finalizar

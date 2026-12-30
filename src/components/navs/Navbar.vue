@@ -1,5 +1,4 @@
 <template>
-  <!-- App Bar -->
   <v-app-bar elevation="0" height="68" class="appbar-dark">
     <div class="appbar-left">
       <v-btn
@@ -165,6 +164,21 @@
             to="/dashboard"
             prepend-icon="mdi-view-dashboard-outline"
             title="Dashboard"
+            rounded="lg"
+            active-class="nav-active"
+            class="mb-1 nav-item"
+          />
+        </template>
+      </v-tooltip>
+
+      <v-tooltip text="Check-in por QR" location="end" :disabled="!railMode">
+        <template #activator="{ props: tip }">
+          <v-list-item
+            v-if="canCheckIn"
+            v-bind="tip"
+            to="/portaria/check-in"
+            prepend-icon="mdi-qrcode-scan"
+            title="Check-in por QR"
             rounded="lg"
             active-class="nav-active"
             class="mb-1 nav-item"

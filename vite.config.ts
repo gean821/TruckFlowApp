@@ -22,5 +22,10 @@ export default defineConfig({
     env: {
       VITE_IDLE_TIMEOUT_MIN: '20',
     },
+    server: {
+      deps: {
+        inline: ['vuetify'],
+      },
+    },
   },
 })
