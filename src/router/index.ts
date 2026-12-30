@@ -29,6 +29,7 @@ const ManageUserView = () => import('@/views/ManageUserView.vue');
 const EmpresaView = () => import('@/views/EmpresaView.vue');
 const MinhaContaView = () => import('@/views/MinhaContaView.vue');
 const ConferenciaView = () => import('@/views/ConferenciaView.vue');
+const PortariaCheckInView = () => import('@/views/PortariaCheckInView.vue');
 const NotificacoesView = () => import('@/views/NotificacoesView.vue');
 
 const router = createRouter({
@@ -85,6 +86,15 @@ const router = createRouter({
       meta: {
         requiresAuth: true,
         roles: RoleGroups.CanViewSchedule
+      }
+    },
+    {
+      path: '/portaria/check-in',
+      name: 'portaria-check-in',
+      component: PortariaCheckInView,
+      meta: {
+        requiresAuth: true,
+        roles: RoleGroups.CanCheckIn
       }
     },
     {

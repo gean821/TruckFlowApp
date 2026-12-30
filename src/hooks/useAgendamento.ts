@@ -1,5 +1,6 @@
 import type CreateAgendamentoAdminDto from "@/Dtos/agendamento/agendamentoAdminCreate.dto";
 import type AgendamentoAdminUpdateDto from "@/Dtos/agendamento/agendamentoAdminUpdate.dto";
+import type CheckInQrLerDto from "@/Dtos/agendamento/checkInQrLer.dto";
 import { AgendamentoService } from "@/services/AgendamentoService";
 import { useToastStore } from "@/stores/ToastStore";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
@@ -65,6 +66,16 @@ export const useAgendamento = () => {
     }
   });
 
+  const lerQrCheckInMutation = useMutation({
+    mutationFn: async (payload: CheckInQrLerDto) =>
+      await service.lerQrCheckIn(payload),
+
+    onError: (error: any) => {
+      const msg = error?.response?.data?.message ?? "Erro ao ler o QR.";
+      toast.notify(msg, "error", 5000);
+    }
+  });
+
   const checkOutMutation = useMutation({
     mutationFn: async (id: string) =>
       await service.checkOut(id),
@@ -107,6 +118,7 @@ export const useAgendamento = () => {
     deleteAgendamento: deleteMutation.mutateAsync,
 
     checkIn: checkInMutation.mutateAsync,
+    lerQrCheckIn: lerQrCheckInMutation.mutateAsync,
     checkOut: checkOutMutation.mutateAsync,
     cancelar: cancelarMutation.mutateAsync,
     finalizar: finalizarMutation.mutateAsync,
@@ -115,5 +127,7 @@ export const useAgendamento = () => {
     isUpdating: updateMutation.isPending,
     isDeleting: deleteMutation.isPending,
     isFinalizando: finalizarMutation.isPending,
+    isCheckingIn: checkInMutation.isPending,
+    isLendoQr: lerQrCheckInMutation.isPending,
   };
 };
